@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wedding Invitation</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', serif;
+      background: #0f1715;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* ENVELOPE */
+    #envelope-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #0f1715, #1d2b28);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+    }
+
+    .envelope {
+      width: 340px;
+      height: 220px;
+      position: relative;
+      cursor: pointer;
+      perspective: 1000px;
+    }
+
+    .envelope-body {
+      width: 100%;
+      height: 100%;
+      background: #d4af37;
+      border-radius: 10px;
+      position: absolute;
+    }
+
+    .flap {
+      position: absolute;
+      width: 100%;
+      height: 120px;
+      background: #e7c860;
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top;
+      transition: 1.5s;
+      z-index: 2;
+    }
+
+    .envelope.open .flap {
+      transform: rotateX(180deg);
+    }
+
+    .initials {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 60px;
+      font-family: 'Great Vibes', cursive;
+      color: white;
+      z-index: 3;
+    }
+
+    /* MAIN */
+    #main {
+      display: none;
+      animation: fadeIn 2s ease;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 30px;
+      background:
+        linear-gradient(rgba(0, 0, 0, .4), rgba(0, 0, 0, .4)),
+        url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=1600')
+        center/cover;
+    }
+
+    .hero h1 {
+      font-family: 'Great Vibes';
+      font-size: 80px;
+      color: #d4af37;
+    }
+
+    .hero h2 {
+      font-size: 32px;
+      margin-top: 15px;
+    }
+
+    .date {
+      margin-top: 20px;
+      font-size: 28px;
+    }
+
+    #countdown {
+      margin-top: 25px;
+      font-size: 24px;
+      color: #d4af37;
+    }
+
+    /* SECTION */
+    section {
+      padding: 80px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .title {
+      text-align: center;
+      font-size: 48px;
+      font-family: 'Great Vibes';
+      color: #d4af37;
+      margin-bottom: 40px;
+    }
+
+    /* GALLERY */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 15px;
+      transition: .4s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-block;
+      padding: 15px 30px;
+      background: #d4af37;
+      color: #000;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 50px;
+      margin-top: 20px;
+      transition: .3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    /* RSVP */
+    form {
+      max-width: 600px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    input, select, textarea {
+      padding: 15px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 15px;
+      background: #d4af37;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      border-radius: 10px;
+    }
+
+    /* ROSE PETALS */
+    .petal {
+      position: fixed;
+      top: -20px;
+      color: #ffb6c1;
+      font-size: 20px;
+      animation: fall linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MUSIC -->
+  <audio id="music" loop>
+    <source src="your-music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ENVELOPE -->
+  <div id="envelope-screen">
+    <div class="envelope" onclick="openInvitation()">
+      <div class="flap"></div>
+      <div class="envelope-body"></div>
+      <div class="initials">A & B</div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div id="main">
+
+    <section class="hero">
+      <h1>Ardit & Bora</h1>
+      <h2>Invite You to Their Wedding</h2>
+      <div class="date">August 20, 2027 • 6:00 PM</div>
+      <div id="countdown"></div>
+    </section>
+
+    <section>
+      <div class="title">Our Story</div>
+      <p style="text-align:center;font-size:24px">
+        With great joy, we invite you to share with us
+        the most beautiful day of our lives.
+      </p>
+    </section>
+
+    <section>
+      <div class="title">Gallery</div>
+      <div class="gallery">
+        <img src="photo1.jpg">
+        <img src="photo2.jpg">
+        <img src="photo3.jpg">
+        <img src="photo4.jpg">
+        <img src="photo5.jpg">
+        <img src="photo6.jpg">
+      </div>
+    </section>
+
+    <section style="text-align:center">
+      <div class="title">Location</div>
+      <p style="font-size:24px">Wedding Palace</p>
+      <a class="btn" href="https://maps.google.com/?q=41.3275,19.8187" target="_blank">
+        📍 Open Location
+      </a>
+    </section>
+
+    <section>
+      <div class="title">RSVP</div>
+      <form>
+        <input type="text" placeholder="Full Name" required>
+
+        <select required>
+          <option value="">Will you attend?</option>
+          <option>Yes, I will attend</option>
+          <option>Unfortunately, no</option>
+        </select>
+
+        <textarea rows="5" placeholder="Message for the couple"></textarea>
+
+        <button type="submit">Send RSVP</button>
+      </form>
+    </section>
+
+  </div>
+
+  <script>
+    function openInvitation() {
+      document.querySelector('.envelope').classList.add('open');
+
+      setTimeout(() => {
+        document.getElementById('envelope-screen').style.display = 'none';
+        document.getElementById('main').style.display = 'block';
+        document.getElementById('music').play().catch(() => {});
+      }, 1500);
+    }
+
+    /* COUNTDOWN */
+    const targetDate = new Date("August 20, 2027 18:00:00");
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = targetDate - now;
+
+      if (diff < 0) return;
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+
+      document.getElementById("countdown").innerHTML =
+        `${days} days • ${hours} hours • ${mins} minutes`;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    /* PETALS */
+    for (let i = 0; i < 25; i++) {
+      let p = document.createElement("div");
+      p.className = "petal";
+      p.innerHTML = "🌸";
+      p.style.left = Math.random() * 100 + "vw";
+      p.style.animationDuration = 5 + Math.random() * 10 + "s";
+      p.style.opacity = Math.random();
+      document.body.appendChild(p);
+    }
+  </script>
+
+</body>
+</html>
